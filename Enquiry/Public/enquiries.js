@@ -13,59 +13,28 @@ async function getEnquiries() {
 
         const tableBody = document.getElementById("enquiryTableBody");
 
-        tableBody.innerHTML = "";
+        let rows = "";
 
         enquiries.forEach(function(enquiry) {
 
-            const row = document.createElement("tr");
-
-            const values = [
-                enquiry.enquiry_no,
-                String(enquiry.enquiry_date).substring(0, 10),
-                enquiry.company_name,
-                enquiry.mobile_no,
-                enquiry.leadsource,
-                enquiry.enquiry_category
-            ];
-
-            values.forEach(function(value) {
-
-                const cell = document.createElement("td");
-
-                cell.textContent = value ?? "";
-
-                row.appendChild(cell);
-
-            });
-
-            // Update button
-            const actionCell = document.createElement("td");
-
-            const updateButton = document.createElement("button");
-
-            updateButton.textContent = "Update";
-
-            updateButton.addEventListener("click", function() {
-                updateEnquiry(enquiry.enquiry_no);
-            });
-
-            // Delete button
-            const deleteButton = document.createElement("button");
-
-            deleteButton.textContent = "Delete";
-
-            deleteButton.addEventListener("click", function() {
-                deleteEnquiry(enquiry.enquiry_no);
-            });
-
-            actionCell.appendChild(updateButton);
-            actionCell.appendChild(deleteButton);
-
-            row.appendChild(actionCell);
-
-            tableBody.appendChild(row);
+            rows += `
+                <tr>
+                    <td>${enquiry.enquiry_no ?? ""}</td>
+                    <td>${String(enquiry.enquiry_date).substring(0, 10)}</td>
+                    <td>${enquiry.company_name ?? ""}</td>
+                    <td>${enquiry.mobile_no ?? ""}</td>
+                    <td>${enquiry.leadsource ?? ""}</td>
+                    <td>${enquiry.enquiry_category ?? ""}</td>
+                    <td>
+                        <button onclick="updateEnquiry('${encodeURIComponent(enquiry.enquiry_no)}')">Update</button>
+                        <button onclick="deleteEnquiry('${encodeURIComponent(enquiry.enquiry_no)}')">Delete</button>
+                    </td>
+                </tr>
+            `;
 
         });
+
+        tableBody.innerHTML = rows;
 
     } catch (error) {
 
@@ -76,6 +45,7 @@ async function getEnquiries() {
     }
 
 }
+
 
 
 // UPDATE ENQUIRY
